@@ -736,3 +736,22 @@ These procedures are defined in `Database/Migrations/V033_BusinessDocumentPrints
 | `dbo.usp_Receiving_GetPending` | Retrieves supplier deliveries pending receipt. |
 | `dbo.usp_Receiving_ReceiveCheckedDRWithSignature` | Processes a checked supplier delivery receipt and captures the receiver's signature. |
 | `dbo.usp_Receiving_ReceiveWithSignature` | Records receipt of a supplier delivery with an electronic signature. |
+
+
+
+### Internal Delivery
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_Delivery_GetOverview` | Retrieves records for the internal delivery screen. |
+| `dbo.usp_Delivery_GenerateAR` | Creates an acknowledgement record for an allocated requisition. |
+| `dbo.usp_Delivery_MarkIssued` | Records that items have been issued to the requestor. |
+| `dbo.usp_Delivery_MarkIssuedWithSignature` | Records issuance with the issuing user's electronic signature. |
+| `dbo.usp_Delivery_Complete` | Processes completion of an internal delivery. |
+| `dbo.usp_Delivery_CompleteWithSignature` | Processes delivery completion with the requestor's electronic signature. |
+| `dbo.usp_Delivery_GetReceipt` | Retrieves acknowledgement receipt details for an internal delivery. |
+| `dbo.usp_Delivery_GetSignature` | Retrieves stored signature data for an internal delivery. |
+| `dbo.usp_Delivery_NoteDiscrepancy` | Records a discrepancy reported for an internal delivery. |
+| `dbo.usp_Delivery_RecordCorrection` | Records a correction to an internal delivery. |
+| `dbo.usp_Delivery_RecordCorrectionWithSignature` | Records a delivery correction with an electronic signature. |
+| `dbo.usp_Delivery_Reissue` | Returns a delivery to the issuance workflow after a correction. |
