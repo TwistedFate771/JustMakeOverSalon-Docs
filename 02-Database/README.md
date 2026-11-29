@@ -811,7 +811,7 @@ These procedures are defined in `Database/Migrations/V033_BusinessDocumentPrints
 
 
 
-### Additional Procedures Verified in SSMS
+
 
 The following procedures were also present in the installed `JustMakeOverSalonDB` database.
 
