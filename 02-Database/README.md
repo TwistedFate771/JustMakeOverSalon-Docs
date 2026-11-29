@@ -593,3 +593,16 @@ The data dictionary explains what the database tables and fields represent in th
 | `DELIVERY_RECEIPT_DETAILS` | Item-level counts from a supplier delivery check. | `QuantityDelivered` is the count delivered. `QuantityAccepted` and `QuantityRejected` record the inspection results. `Remarks` holds optional item-level notes. |
 | `RECEIVING_MEMOS` | Records of supplier deliveries received into the system. | `DRID` identifies the checked delivery receipt. `ReceivedByUserID` identifies who recorded the receipt. `InventoryUpdated` indicates whether stock was updated. |
 | `RECEIVING_MEMO_DETAILS` | Items and quantities recorded on each receiving memo. | `RMID` identifies the memo, `ItemID` identifies the item, and `QuantityReceived` records how many units were received. |
+
+
+### Inventory and Requisition
+
+| Table | What it stores | Key fields and what they mean |
+|---|---|---|
+| `CATEGORIES` | Groups used to organize the item catalog. | `CategoryID` identifies the category. `CategoryName` is its display name. `IsActive` indicates whether the category is active. |
+| `UNIT_OF_MEASURES` | Units of measure available in the system. | `UomName` is the unit name, such as bottle or tube. `IsActive` indicates whether the unit is active. |
+| `INVENTORY` | Current stock balances for each item. | `QuantityOnHand` is the total stock held. `QuantityReserved` is the portion set aside for requests. Available stock is the difference between these two values. `LastUpdated` records when the balance was last updated. |
+| `INVENTORY_LOGS` | History of stock movements and adjustments. | `TransactionType` describes the movement. `QuantityChange` records the increase or decrease. `PreviousQuantity` and `NewQuantity` show the balance before and after the change. |
+| `INVENTORY_RESERVATIONS` | Stock set aside for individual requisition lines. | `RequisitionDetailID` identifies the requisition line. `QuantityReserved` records the amount set aside. `Status` tracks whether the reservation is active, fulfilled, cancelled, or released. |
+| `REQUISITIONS` | Internal requests for salon supplies. | `RequestorUserID` identifies who submitted the request. `RequiredDate` is when the items are needed. `Justification` explains the need, and `Status` tracks the request's progress. |
+| `REQUISITION_DETAILS` | The individual items on each requisition. | `ItemID` identifies the requested item. `QuantityRequested` is the amount asked for. `QuantityApproved` records the approved amount when available, and `Status` tracks the individual line. |
