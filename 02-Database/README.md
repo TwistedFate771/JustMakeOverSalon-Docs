@@ -185,3 +185,24 @@ Links purchase orders to purchase requests. Each row represents one order–requ
 | `PRID` | `int` | No | Part of the composite primary key. Foreign key to `dbo.PURCHASE_REQUESTS.PRID`. |
 
 The primary key is the combination of `POID` and `PRID`. This prevents duplicate links between the same purchase order and purchase request.
+
+
+
+### `dbo.SUPPLIERS`
+
+Stores supplier codes, names, contact details, and active status for use in purchasing.
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `SupplierID` | `int` | No | Primary key. SQL Server generates IDs starting at `1` and incrementing by `1`. |
+| `SupplierCode` | `varchar(30)` | No | Unique supplier code. |
+| `SupplierName` | `nvarchar(100)` | No | Supplier name. |
+| `ContactPersonLastName` | `nvarchar(50)` | No | Contact person's last name. |
+| `ContactPersonFirstName` | `nvarchar(50)` | No | Contact person's first name. |
+| `ContactPersonMiddleName` | `nvarchar(50)` | Yes | Optional middle name. |
+| `Phone` | `varchar(20)` | No | Supplier phone number. |
+| `Email` | `nvarchar(254)` | Yes | Optional email address. Covered by the unique index `UX_SUPPLIERS_Email`. |
+| `Address` | `nvarchar(1000)` | Yes | Optional supplier address. |
+| `IsActive` | `bit` | No | Defaults to `1`, which marks the supplier as active. |
+
+`dbo.PURCHASE_ORDERS.SupplierID` and `dbo.SUPPLIER_QUOTATIONS.SupplierID` reference this table.
