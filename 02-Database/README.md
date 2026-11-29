@@ -619,3 +619,34 @@ The data dictionary explains what the database tables and fields represent in th
 | `DELIVERY_SIGNATURE_HISTORY` | Historical signatures for internal deliveries. | `Stage` identifies whether the signature was captured when items were issued or received. `UserID` identifies the signer. `SignedAt` records the signing time. |
 | `DOCUMENT_SIGNATURE_STAGES` | Signing steps configured for different document types. | `DocumentType` identifies the kind of document. `StageLabel` names the signing step. `PermissionCodes` records the permissions associated with that step. |
 | `DOCUMENT_SIGNATURES` | Signatures recorded for specific documents and signing stages. | `DocumentType` and `DocumentID` identify the document. `Stage` identifies the signing step. `SignerUserID` identifies the signer, and `RevokedAt` records when a signature was revoked, if applicable. |
+
+
+
+### Purchasing Tracking and Email
+
+| Table | What it stores | Key fields and what they mean |
+|---|---|---|
+| `PURCHASE_BUDGETS` | Annual purchasing budgets. | `BudgetYear` identifies the year covered. `BudgetAmount` is the amount set aside for purchasing. |
+| `PURCHASING_PO_TRACKING` | Dispatch and expected delivery information for purchase orders. | `POID` identifies the order. `ExpectedDate` is the expected delivery date. `DispatchedAt` records when the order was dispatched. |
+| `PURCHASING_DR_TRACKING` | Supplier delivery references and replacement tracking. | `DRID` identifies the system's delivery receipt. `SupplierDRNumber` is the supplier's receipt number. `ReplacementRequestedAt` records when a replacement was requested, if applicable. |
+| `PURCHASING_FOLLOWUPS` | Reminders and communications about supplier orders. | `POID` identifies the order being followed up. `ReminderDate` is the scheduled date. `SentAt` records when the follow-up was sent. |
+| `EMAIL_LOGS` | Records of purchasing emails and their delivery status. | `EmailType` identifies the kind of message. `RecipientEmail` records the destination. `EmailStatus` indicates whether sending is pending, succeeded, or failed. |
+| `EMAIL_SETTINGS` | Configuration for outgoing email. | `SenderEmail` is the sending address. `SmtpHost` and `SmtpPort` identify the outgoing mail server. `UseStartTls` controls whether the connection uses STARTTLS. |
+
+### Users and Access Control
+
+| Table | What it stores | Key fields and what they mean |
+|---|---|---|
+| `USERS` | User accounts, assigned roles, and sign-in state. | `Username` identifies the sign-in account. `RoleID` identifies the assigned role. `IsActive` indicates whether the account is active, and `LockoutEnd` records when a temporary lockout expires. |
+| `ROLES` | Named roles that group permissions. | `RoleName` is the role's display name. `Description` explains its purpose, and `IsActive` indicates whether the role is active. |
+| `PERMISSIONS` | Individual permissions for system actions. | `PermissionCode` identifies the action that can be granted. `Description` explains what the permission allows. |
+| `ROLE_PERMISSIONS` | Links between roles and permissions. | Each `RoleID` and `PermissionID` pair records one permission granted to a role. |
+| `USER_AUDIT_LOGS` | History of actions involving user accounts. | `ActorUserID` identifies who performed the action, when recorded. `TargetUserID` identifies the account affected. `ActionType` and `ActionDate` describe what happened and when. |
+
+### Notifications, Reports, and System Settings
+
+| Table | What it stores | Key fields and what they mean |
+|---|---|---|
+| `NOTIFICATIONS` | Alerts sent to users about system events. | `RecipientUserID` identifies who receives the alert. `Title` and `Message` contain the alert text. `IsRead` and `ReadAt` track whether and when it was read. |
+| `REPORT_AUDIT_LOGS` | History of actions involving reports. | `ActorUserID` identifies who performed the action. `ReportCode` identifies the report, `ActionType` describes the action, and `FilterSummary` records the filters when available. |
+| `SYSTEM_SETTINGS` | Named configuration values for the application. | `SettingKey` identifies the setting. `SettingValue` stores its configured value. `UpdatedAt` records the most recent update. |
