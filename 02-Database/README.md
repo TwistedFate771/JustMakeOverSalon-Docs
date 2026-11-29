@@ -158,3 +158,18 @@ Records who received a supplier delivery, when it was received, and whether inve
 | `InventoryUpdated` | `bit` | No | Defaults to `0`. A value of `1` indicates inventory was updated. |
 
 `dbo.RECEIVING_MEMO_DETAILS.RMID` references this table.
+
+
+
+### `dbo.RECEIVING_MEMO_DETAILS`
+
+Records each item received under a receiving memo and the quantity received.
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `RMDetailID` | `int` | No | Primary key. SQL Server generates IDs starting at `1` and incrementing by `1`. |
+| `RMID` | `int` | No | Foreign key to `dbo.RECEIVING_MEMOS.RMID`. |
+| `ItemID` | `int` | No | Foreign key to `dbo.ITEMS.ItemID`. |
+| `QuantityReceived` | `int` | No | The check constraint `CK_RMDETAILS_Quantity` requires a value greater than `0`. |
+
+The combination of `RMID` and `ItemID` is unique, so each item can appear at most once per receiving memo.
