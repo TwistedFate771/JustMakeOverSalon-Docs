@@ -650,3 +650,34 @@ The data dictionary explains what the database tables and fields represent in th
 | `NOTIFICATIONS` | Alerts sent to users about system events. | `RecipientUserID` identifies who receives the alert. `Title` and `Message` contain the alert text. `IsRead` and `ReadAt` track whether and when it was read. |
 | `REPORT_AUDIT_LOGS` | History of actions involving reports. | `ActorUserID` identifies who performed the action. `ReportCode` identifies the report, `ActionType` describes the action, and `FilterSummary` records the filters when available. |
 | `SYSTEM_SETTINGS` | Named configuration values for the application. | `SettingKey` identifies the setting. `SettingValue` stores its configured value. `UpdatedAt` records the most recent update. |
+
+
+
+## SQL Scripts and Migrations
+
+The SQL scripts for `JustMakeOverSalonDB` are maintained in the `Database/` folder of the application source repository. A migration is a versioned SQL script that changes the database structure or behavior.
+
+| Location in the App repository | Purpose |
+|---|---|
+| `Database/FullSetup.sql` | Consolidated SQL setup script for the database. |
+| `Database/Migrations/V000_BaseSchema.sql` | Defines the base database schema. |
+| `Database/Migrations/` | Contains the versioned scripts that extend the base schema and update stored procedures and other database objects. |
+
+The project archive includes migrations through `V042_NotificationFlowAndRedirectFixes.sql`. The following scripts cover changes verified during the project setup:
+
+| Migration | Purpose |
+|---|---|
+| `V031_DeliveryReceiptPrint.sql` | Adds delivery receipt printing support. |
+| `V032_ArDigitalSignatures.sql` | Adds digital signatures to the requisition approval and internal delivery workflow. |
+| `V033_BusinessDocumentPrints.sql` | Adds procedures for printable business documents, including the return slip for a rejected supplier delivery. |
+| `V034_DigitalSignatures.sql` | Adds shared digital signature functionality. |
+| `V035_ReportsModule.sql` | Adds database support for the Reports module. |
+| `V036_DeliveryScopingAndNotifications.sql` | Updates which delivery records users can access and adjusts delivery notifications. |
+| `V037_CompleteDocumentSignatures.sql` | Extends document signing support. |
+| `V038_AuditReportFormatting.sql` | Updates the output used for audit reports. |
+| `V039_PurchaseOrderEmailLogs.sql` | Adds logging for purchase order email activity. |
+| `V040_EmailSettings.sql` | Adds database storage for outgoing email settings. |
+| `V041_PermissionAuditFixes.sql` | Updates permission checks and auditing. |
+| `V042_NotificationFlowAndRedirectFixes.sql` | Updates notification behavior and navigation to related records. |
+
+The schema documented above was exported from the working SQL Server database using SQL Server Management Studio (SSMS). The versioned scripts in the App repository provide the history of changes that produced that schema.
