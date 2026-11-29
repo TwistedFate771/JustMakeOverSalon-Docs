@@ -108,3 +108,20 @@ Stores supplier purchase orders, including the associated purchase request, appr
 | `DateIssued` | `datetime2(0)` | No | Defaults to `SYSDATETIME()`. |
 
 `dbo.DELIVERY_RECEIPTS`, `dbo.EMAIL_LOGS`, `dbo.PO_PR_Mapping`, `dbo.PURCHASING_DR_TRACKING`, `dbo.PURCHASING_FOLLOWUPS`, and `dbo.PURCHASING_PO_TRACKING` reference this table.
+
+
+
+
+### `dbo.DELIVERY_RECEIPTS`
+
+Records supplier deliveries against purchase orders, including the delivery date, status, and any notes.
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `DRID` | `int` | No | Primary key. SQL Server generates IDs starting at `1` and incrementing by `1`. |
+| `POID` | `int` | No | Foreign key to `dbo.PURCHASE_ORDERS.POID`. |
+| `DeliveryDate` | `datetime2(0)` | No | Defaults to `SYSDATETIME()`. |
+| `Status` | `varchar(30)` | No | Defaults to `Accepted`. A check constraint limits the allowed values. |
+| `Notes` | `nvarchar(max)` | Yes | Optional notes about the delivery. |
+
+`dbo.DELIVERY_RECEIPT_DETAILS`, `dbo.PURCHASING_DR_TRACKING`, and `dbo.RECEIVING_MEMOS` reference this table.
