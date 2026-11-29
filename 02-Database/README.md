@@ -701,3 +701,19 @@ These procedures are defined in `Database/Migrations/V033_BusinessDocumentPrints
 | `dbo.usp_Purchasing_GetReturnSlip` | Retrieves the data used to print a return slip for a rejected supplier delivery. |
 | `dbo.usp_Delivery_GetCorrectionReport` | Retrieves the data used for an internal delivery correction report. |
 | `dbo.usp_Inventory_GetReplenishmentPrint` | Retrieves the data used to print a replenishment request. |
+
+
+### Inventory and Requisition
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_Inventory_AdjustStock` | Records a manual adjustment to an item's stock balance. |
+| `dbo.usp_Inventory_CheckReorderPoint` | Checks an item's stock against its reorder point to determine whether replenishment is needed. |
+| `dbo.usp_Inventory_GetLogs` | Retrieves inventory transaction history. |
+| `dbo.usp_Inventory_GetRepFs` | Retrieves inventory replenishment requests. |
+| `dbo.usp_Inventory_IssueStock` | Records stock issued from inventory. |
+| `dbo.usp_Inventory_ReceiveStock` | Records stock received into inventory. |
+| `dbo.usp_Requisition_Approve` | Processes approval of an internal requisition. |
+| `dbo.usp_Requisition_ApproveWithSignature` | Processes requisition approval with an electronic signature. |
+| `dbo.usp_Requisition_Cancel` | Cancels a requisition. |
+| `dbo.usp_Requisition_Reject` | Records the rejection of a requisition. |
