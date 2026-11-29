@@ -808,3 +808,74 @@ These procedures are defined in `Database/Migrations/V033_BusinessDocumentPrints
 | `dbo.usp_Settings_GetEmailSettings` | Retrieves the saved outgoing email settings. |
 | `dbo.usp_Settings_SaveEmailSettings` | Saves outgoing email settings. |
 | `dbo.usp_Email_GetRuntimeConfig` | Retrieves the configuration the application uses when sending email. |
+
+
+
+### Additional Procedures Verified in SSMS
+
+The following procedures were also present in the installed `JustMakeOverSalonDB` database.
+
+#### Inventory and Requisition
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_Inventory_CreateItem` | Creates an item in the inventory catalog. |
+| `dbo.usp_Inventory_GetAll` | Retrieves the inventory listing. |
+| `dbo.usp_Inventory_GetCategories` | Retrieves inventory item categories. |
+| `dbo.usp_Inventory_GetNextItemCode` | Retrieves the next item code for a new inventory item. |
+| `dbo.usp_Inventory_GetOverview` | Retrieves information for the inventory overview. |
+| `dbo.usp_Inventory_GetPanel` | Retrieves data for an inventory panel. |
+| `dbo.usp_Inventory_GetReservations` | Retrieves stock reservation records. |
+| `dbo.usp_Inventory_ReleaseStock` | Releases reserved stock. |
+| `dbo.usp_Inventory_ReserveStock` | Reserves stock for a requisition. |
+| `dbo.usp_Inventory_SaveCategory` | Saves an inventory category. |
+| `dbo.usp_Inventory_UpdateFromDelivery` | Updates inventory based on delivery information. |
+| `dbo.usp_Inventory_UpdateItem` | Updates an existing inventory item. |
+| `dbo.usp_Requisition_GetStaleReservations` | Retrieves requisition reservations flagged as stale. |
+
+#### Purchasing, Suppliers, Receiving, and Delivery
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_Purchasing_CreatePO` | Creates a purchase order. |
+| `dbo.usp_Purchasing_CreatePR` | Creates a purchase request. |
+| `dbo.usp_Purchasing_SaveQuotation` | Saves a supplier quotation. |
+| `dbo.usp_Suppliers_GetAll` | Retrieves supplier records. |
+| `dbo.usp_Suppliers_Save` | Saves a supplier record. |
+| `dbo.usp_Receiving_CreateRM` | Creates a receiving memo. |
+| `dbo.usp_Receiving_GetHistory` | Retrieves receiving history. |
+| `dbo.usp_Receiving_GetItems` | Retrieves item details for the receiving workflow. |
+| `dbo.usp_Delivery_RecordDR` | Records a delivery receipt. |
+| `dbo.usp_Delivery_SaveDetail` | Saves delivery detail information. |
+
+#### Users, Roles, and Permissions
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_Permissions_GetAll` | Retrieves the list of available permissions. |
+| `dbo.usp_Role_Create` | Creates a role. |
+| `dbo.usp_Role_SetPermissions` | Sets the permissions assigned to a role. |
+| `dbo.usp_Role_Update` | Updates an existing role. |
+| `dbo.usp_Roles_GetAll` | Retrieves the list of roles. |
+| `dbo.usp_User_AdminResetPassword` | Handles an administrator-initiated password reset. |
+| `dbo.usp_User_ChangePassword` | Handles a password change for a user account. |
+| `dbo.usp_User_Create` | Creates a user account. |
+| `dbo.usp_User_Deactivate` | Deactivates a user account. |
+| `dbo.usp_User_SetActive` | Sets the active status of a user account. |
+| `dbo.usp_User_UpdateDetails` | Updates a user's account details. |
+| `dbo.usp_Users_GetAll` | Retrieves the user account listing. |
+
+#### Notifications, Dashboard, Audit, and Settings
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_Notification_Create` | Creates a notification. |
+| `dbo.usp_Notification_MarkRead` | Marks a notification as read. |
+| `dbo.usp_Notifications_GetByUser` | Retrieves notifications for a user. |
+| `dbo.usp_Notifications_MarkRead` | Updates notification read status. |
+| `dbo.usp_Dashboard_GetSummary` | Retrieves summary information for the dashboard. |
+| `dbo.usp_Audit_LogAction` | Records an action in the audit log. |
+| `dbo.usp_Settings_GetPreferences` | Retrieves saved application preferences. |
+| `dbo.usp_Settings_GetUoMs` | Retrieves the available units of measure. |
+| `dbo.usp_Settings_SavePreferences` | Saves application preferences. |
+| `dbo.usp_Settings_SaveUom` | Saves a unit of measure. |
