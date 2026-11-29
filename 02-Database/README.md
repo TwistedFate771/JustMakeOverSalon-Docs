@@ -38,3 +38,20 @@ flowchart TD
 ```
 
 A purchase request references a replenishment request. Supplier quotations link purchase requests to suppliers. Purchase orders reference a supplier and have a direct purchase request reference, while `PO_PR_Mapping` also records links between purchase orders and purchase requests. A delivery receipt references its purchase order, and a receiving memo references the delivery receipt.
+
+
+## Database Schema
+
+### `dbo.PURCHASE_REQUESTS`
+
+Stores purchase requests created from inventory replenishment requests.
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `PRID` | `int` | No | Primary key. SQL Server generates IDs starting at `1` and incrementing by `1`. |
+| `RepFID` | `int` | No | Unique foreign key to `dbo.REPLENISHMENT_REQUESTS.RepFID`. Each replenishment request can have at most one purchase request. |
+| `CreatedByUserID` | `int` | No | Foreign key to `dbo.USERS.UserID`. |
+| `DateCreated` | `datetime2(0)` | No | Defaults to `SYSDATETIME()`. |
+| `Status` | `varchar(30)` | No | Defaults to `Open`. A check constraint limits the allowed values. |
+
+`dbo.PO_PR_Mapping`, `dbo.PURCHASE_ORDERS`, and `dbo.SUPPLIER_QUOTATIONS` reference this table through `PRID`.
