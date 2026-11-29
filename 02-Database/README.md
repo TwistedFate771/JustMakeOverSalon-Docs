@@ -55,3 +55,21 @@ Stores purchase requests created from inventory replenishment requests.
 | `Status` | `varchar(30)` | No | Defaults to `Open`. A check constraint limits the allowed values. |
 
 `dbo.PO_PR_Mapping`, `dbo.PURCHASE_ORDERS`, and `dbo.SUPPLIER_QUOTATIONS` reference this table through `PRID`.
+
+
+
+### `dbo.REPLENISHMENT_REQUESTS`
+
+Tracks items that need replenishment, how much stock has been received, and the originating requisition when one exists.
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `RepFID` | `int` | No | Primary key. SQL Server generates IDs starting at `1` and incrementing by `1`. |
+| `ItemID` | `int` | No | Foreign key to `dbo.ITEMS.ItemID`. |
+| `QuantityNeeded` | `int` | No | A check constraint requires a value greater than `0`. |
+| `DateGenerated` | `datetime2(0)` | No | Defaults to `SYSDATETIME()`. |
+| `Status` | `varchar(30)` | No | Defaults to `Pending`. A check constraint limits the allowed values. |
+| `QuantityReceived` | `int` | No | Defaults to `0`. |
+| `OriginRequisitionID` | `int` | Yes | Optional foreign key to `dbo.REQUISITIONS.RequisitionID`. |
+
+`dbo.PURCHASE_REQUESTS.RepFID` references this table.
