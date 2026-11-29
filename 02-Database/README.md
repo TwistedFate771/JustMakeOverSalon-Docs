@@ -125,3 +125,20 @@ Records supplier deliveries against purchase orders, including the delivery date
 | `Notes` | `nvarchar(max)` | Yes | Optional notes about the delivery. |
 
 `dbo.DELIVERY_RECEIPT_DETAILS`, `dbo.PURCHASING_DR_TRACKING`, and `dbo.RECEIVING_MEMOS` reference this table.
+
+
+### `dbo.DELIVERY_RECEIPT_DETAILS`
+
+Stores the items on each supplier delivery receipt and records how many units were delivered, accepted, or rejected.
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `DRDetailID` | `int` | No | Primary key. SQL Server generates IDs starting at `1` and incrementing by `1`. |
+| `DRID` | `int` | No | Foreign key to `dbo.DELIVERY_RECEIPTS.DRID`. |
+| `ItemID` | `int` | No | Foreign key to `dbo.ITEMS.ItemID`. |
+| `QuantityDelivered` | `int` | No | Must be greater than `0`. |
+| `QuantityAccepted` | `int` | No | Defaults to `0`. |
+| `QuantityRejected` | `int` | No | Defaults to `0`. |
+| `Remarks` | `nvarchar(500)` | Yes | Optional notes about this item on the delivery receipt. |
+
+The combination of `DRID` and `ItemID` is unique, so an item can appear at most once per delivery receipt. The table-level check constraint `CK_DRDETAILS_Quantities` validates the quantity fields.
