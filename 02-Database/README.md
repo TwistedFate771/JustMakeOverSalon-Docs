@@ -681,3 +681,23 @@ The project archive includes migrations through `V042_NotificationFlowAndRedirec
 | `V042_NotificationFlowAndRedirectFixes.sql` | Updates notification behavior and navigation to related records. |
 
 The schema documented above was exported from the working SQL Server database using SQL Server Management Studio (SSMS). The versioned scripts in the App repository provide the history of changes that produced that schema.
+
+
+
+## Stored Procedures
+
+A stored procedure is a named SQL routine saved in the database. The JustMakeOverSalon app calls stored procedures to perform operations and retrieve data for its screens and printable documents.
+
+### Business Document Printing
+
+These procedures are defined in `Database/Migrations/V033_BusinessDocumentPrints.sql` in the application source repository.
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_Purchasing_GetPurchaseOrderPrint` | Retrieves the data used to print a purchase order. |
+| `dbo.usp_Requisition_GetPrint` | Retrieves the data used to print a requisition. |
+| `dbo.usp_Receiving_GetPrint` | Retrieves the data used to print a receiving memo. |
+| `dbo.usp_Inventory_GetStockCard` | Retrieves the inventory movement history used for an item's stock card. |
+| `dbo.usp_Purchasing_GetReturnSlip` | Retrieves the data used to print a return slip for a rejected supplier delivery. |
+| `dbo.usp_Delivery_GetCorrectionReport` | Retrieves the data used for an internal delivery correction report. |
+| `dbo.usp_Inventory_GetReplenishmentPrint` | Retrieves the data used to print a replenishment request. |
