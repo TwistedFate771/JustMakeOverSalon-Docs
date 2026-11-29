@@ -15,3 +15,26 @@ The following documents and files will be organized here:
 ## Purpose
 
 This folder serves as the reference for understanding the database structure, relationships, and SQL implementation of the JustMakeOverSalon System.
+
+
+## Database Design
+
+The JustMakeOverSalon System uses `JustMakeOverSalonDB`, a SQL Server database. This diagram shows how the database links inventory replenishment requests to purchase requests, supplier quotations, purchase orders, and receiving records. Each arrow points from the table that holds the foreign key to the table it references.
+
+### Purchasing and Receiving Relationships
+
+```mermaid
+flowchart TD
+    PR["PURCHASE_REQUESTS"] -->|RepFID| REP["REPLENISHMENT_REQUESTS"]
+    REP -->|ItemID| ITEM["ITEMS"]
+    QUOTE["SUPPLIER_QUOTATIONS"] -->|PRID| PR
+    QUOTE -->|SupplierID| SUP["SUPPLIERS"]
+    PO["PURCHASE_ORDERS"] -->|PRID| PR
+    PO -->|SupplierID| SUP
+    MAP["PO_PR_Mapping"] -->|POID| PO
+    MAP -->|PRID| PR
+    DR["DELIVERY_RECEIPTS"] -->|POID| PO
+    RM["RECEIVING_MEMOS"] -->|DRID| DR
+```
+
+A purchase request references a replenishment request. Supplier quotations link purchase requests to suppliers. Purchase orders reference a supplier and have a direct purchase request reference, while `PO_PR_Mapping` also records links between purchase orders and purchase requests. A delivery receipt references its purchase order, and a receiving memo references the delivery receipt.
