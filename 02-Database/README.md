@@ -571,3 +571,25 @@ Stores the item catalog, including each item's code, category, unit of measure, 
 | `PasswordChangedAt` | `datetime2(0)` | Yes | — |
 | `DateCreated` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
 | `LastLogin` | `datetime2(0)` | Yes | — |
+
+
+
+## Data Dictionary
+
+The data dictionary explains what the database tables and fields represent in the JustMakeOverSalon System.
+
+### Purchasing and Receiving
+
+| Table | What it stores | Key fields and what they mean |
+|---|---|---|
+| `ITEMS` | The catalog of supplies used by the salon. | `ItemCode` identifies the item in the app. `UnitOfMeasure` tells staff how to count it. `ReorderPoint` is the stock level used to flag replenishment. |
+| `REPLENISHMENT_REQUESTS` | Requests for additional stock. | `QuantityNeeded` is the amount requested. `QuantityReceived` tracks how much has arrived. `OriginRequisitionID` identifies the internal requisition that triggered the shortage, when applicable. |
+| `PURCHASE_REQUESTS` | Requests to buy stock for a replenishment. | `RepFID` identifies the replenishment request. `CreatedByUserID` identifies who created the purchase request. `Status` shows its current stage. |
+| `SUPPLIERS` | Supplier names, codes, contact information, and active status. | `SupplierCode` is the supplier's unique code. `IsActive` indicates whether the supplier record is active. |
+| `SUPPLIER_QUOTATIONS` | Prices quoted by suppliers for a purchase request. | `QuotedPrice` records the offered price. `IsRecommended` indicates whether the quote was marked as recommended. `DateQuoted` records when the quotation was entered. |
+| `PURCHASE_ORDERS` | Orders placed with suppliers, including quantities, prices, and approval information. | `QuantityOrdered` is the number of units ordered. `UnitPrice` is the price per unit. `TotalAmount` is the quantity multiplied by the unit price. `ApprovedByUserID` identifies the approver when recorded. |
+| `PO_PR_Mapping` | Links between purchase orders and purchase requests. | Each `POID` and `PRID` pair identifies one link between an order and a request. |
+| `DELIVERY_RECEIPTS` | Records of supplier deliveries checked against purchase orders. | `POID` identifies the order. `DeliveryDate` records the delivery date. `Status` records the delivery outcome, and `Notes` holds optional comments. |
+| `DELIVERY_RECEIPT_DETAILS` | Item-level counts from a supplier delivery check. | `QuantityDelivered` is the count delivered. `QuantityAccepted` and `QuantityRejected` record the inspection results. `Remarks` holds optional item-level notes. |
+| `RECEIVING_MEMOS` | Records of supplier deliveries received into the system. | `DRID` identifies the checked delivery receipt. `ReceivedByUserID` identifies who recorded the receipt. `InventoryUpdated` indicates whether stock was updated. |
+| `RECEIVING_MEMO_DETAILS` | Items and quantities recorded on each receiving memo. | `RMID` identifies the memo, `ItemID` identifies the item, and `QuantityReceived` records how many units were received. |
