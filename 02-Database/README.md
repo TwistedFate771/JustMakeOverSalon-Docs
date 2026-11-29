@@ -225,3 +225,349 @@ Stores the item catalog, including each item's code, category, unit of measure, 
 | `IsActive` | `bit` | No | Defaults to `1`, which marks the item as active. |
 
 `ItemID` is referenced by `dbo.ACKNOWLEDGEMENT_RECEIPT_DETAILS`, `dbo.DELIVERY_ITEMS`, `dbo.DELIVERY_RECEIPT_DETAILS`, `dbo.INVENTORY`, `dbo.INVENTORY_LOGS`, `dbo.RECEIVING_MEMO_DETAILS`, `dbo.REPLENISHMENT_REQUESTS`, and `dbo.REQUISITION_DETAILS`.
+
+
+
+
+### `dbo.ACKNOWLEDGEMENT_RECEIPT_DETAILS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `ARDetailID` | `int` | No | Primary key `PK_AR_DETAILS`. `IDENTITY(1,1)` |
+| `ARID` | `int` | No | Part of unique key `UQ_ARDETAILS_AR_Item`. Foreign key to `dbo.ACKNOWLEDGEMENT_RECEIPTS.ARID` |
+| `ItemID` | `int` | No | Part of unique key `UQ_ARDETAILS_AR_Item`. Foreign key to `dbo.ITEMS.ItemID` |
+| `QuantityIssued` | `int` | No | Must be greater than `0` |
+
+### `dbo.ACKNOWLEDGEMENT_RECEIPTS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `ARID` | `int` | No | Primary key `PK_ACKNOWLEDGEMENT_RECEIPTS`. `IDENTITY(1,1)` |
+| `RequisitionID` | `int` | No | Foreign key to `dbo.REQUISITIONS.RequisitionID` |
+| `IssuedByUserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `ReceivedByUserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `IssueDate` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+| `ESignatureData` | `nvarchar(max)` | No | — |
+| `Status` | `varchar(30)` | No | Defaults to `Fulfilled`. Allowed values are `Cancelled`, `With Discrepancies`, `Fulfilled`, and `Pending`. |
+
+### `dbo.CATEGORIES`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `CategoryID` | `int` | No | Primary key `PK_CATEGORIES`. `IDENTITY(1,1)` |
+| `CategoryName` | `nvarchar(50)` | No | Unique key `UQ_CATEGORIES_CategoryName` |
+| `IsActive` | `bit` | No | Defaults to `1` |
+
+### `dbo.DELIVERIES`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `DeliveryID` | `int` | No | Primary key `PK_DELIVERIES`. `IDENTITY(1,1)` |
+| `ARCode` | `varchar(30)` | No | Unique key `UQ_DELIVERIES_ARCode` |
+| `RequisitionID` | `int` | No | Foreign key to `dbo.REQUISITIONS.RequisitionID` |
+| `RequestorUserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `GeneratedByUserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `GeneratedDate` | `datetime2(7)` | No | Defaults to `SYSDATETIME()` |
+| `IssuedDate` | `datetime2(7)` | Yes | — |
+| `DiscrepancyNotes` | `nvarchar(1000)` | Yes | — |
+| `SignedByUserID` | `int` | Yes | Foreign key to `dbo.USERS.UserID` |
+| `SignedDate` | `datetime2(7)` | Yes | — |
+| `Status` | `varchar(30)` | No | Allowed values are `Generated`, `Issued`, and `Completed`. |
+| `ESignatureData` | `nvarchar(max)` | Yes | — |
+| `DiscrepancyResolvedAt` | `datetime` | Yes | — |
+| `CorrectedAt` | `datetime` | Yes | — |
+| `CorrectedByUserID` | `int` | Yes | — |
+| `CorrectionNotes` | `nvarchar(500)` | Yes | — |
+| `IssuedByUserID` | `int` | Yes | Foreign key to `dbo.USERS.UserID` |
+| `IssuedSignatureData` | `nvarchar(max)` | Yes | — |
+
+### `dbo.DELIVERY_ITEMS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `DeliveryItemID` | `int` | No | Primary key `PK_DELIVERY_ITEMS`. `IDENTITY(1,1)` |
+| `DeliveryID` | `int` | No | Foreign key to `dbo.DELIVERIES.DeliveryID` |
+| `RequisitionDetailID` | `int` | No | Foreign key to `dbo.REQUISITION_DETAILS.RequisitionDetailID` |
+| `ItemID` | `int` | No | Foreign key to `dbo.ITEMS.ItemID` |
+| `Quantity` | `int` | No | Must be greater than `0` |
+
+### `dbo.DELIVERY_SIGNATURE_HISTORY`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `SignatureHistoryID` | `int` | No | Primary key `PK_DELIVERY_SIGNATURE_HISTORY`. `IDENTITY(1,1)` |
+| `DeliveryID` | `int` | No | Foreign key to `dbo.DELIVERIES.DeliveryID` |
+| `Stage` | `varchar(20)` | No | Allowed values are `Received` and `Issued`. |
+| `UserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `SignatureData` | `nvarchar(max)` | No | — |
+| `SignedAt` | `datetime2(7)` | No | Defaults to `SYSDATETIME()` |
+
+### `dbo.DOCUMENT_SIGNATURE_STAGES`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `StageID` | `int` | No | Primary key `PK_DOCUMENT_SIGNATURE_STAGES`. `IDENTITY(1,1)` |
+| `DocumentType` | `varchar(40)` | No | — |
+| `Stage` | `varchar(40)` | No | — |
+| `StageLabel` | `nvarchar(80)` | No | — |
+| `RoleLabel` | `nvarchar(80)` | No | — |
+| `PermissionCodes` | `varchar(200)` | No | — |
+| `SortOrder` | `int` | No | Defaults to `0` |
+| `IsActive` | `bit` | No | Defaults to `1` |
+
+### `dbo.DOCUMENT_SIGNATURES`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `SignatureID` | `bigint` | No | Primary key `PK_DOCUMENT_SIGNATURES`. `IDENTITY(1,1)` |
+| `DocumentType` | `varchar(40)` | No | — |
+| `DocumentID` | `int` | No | — |
+| `Stage` | `varchar(40)` | No | — |
+| `SignerUserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `SignerName` | `nvarchar(200)` | No | — |
+| `SignerRole` | `nvarchar(100)` | No | — |
+| `SignatureImage` | `nvarchar(max)` | No | — |
+| `DocumentHash` | `char(64)` | No | — |
+| `ConfirmationAccepted` | `bit` | No | Defaults to `1` |
+| `SignedAt` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+| `IsActive` | `bit` | No | Defaults to `1` |
+| `RevokedAt` | `datetime2(0)` | Yes | — |
+| `RevokedByUserID` | `int` | Yes | Foreign key to `dbo.USERS.UserID` |
+| `RevokeReason` | `nvarchar(500)` | Yes | — |
+
+### `dbo.EMAIL_LOGS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `EmailLogID` | `bigint` | No | Primary key `PK_EMAIL_LOGS`. `IDENTITY(1,1)` |
+| `POID` | `int` | No | Foreign key to `dbo.PURCHASE_ORDERS.POID` |
+| `EmailType` | `varchar(30)` | No | Defaults to `PURCHASE_ORDER` |
+| `FollowupID` | `int` | Yes | — |
+| `RecipientEmail` | `nvarchar(255)` | No | — |
+| `Subject` | `nvarchar(300)` | No | — |
+| `EmailStatus` | `varchar(20)` | No | Defaults to `Pending`. Allowed values are `Pending`, `Sent`, and `Failed`. |
+| `SentAt` | `datetime2(0)` | Yes | — |
+| `ErrorMessage` | `nvarchar(1000)` | Yes | — |
+| `TriggeredByUserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `CreatedAt` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+
+### `dbo.EMAIL_SETTINGS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `SettingID` | `tinyint` | No | Primary key `PK_EMAIL_SETTINGS`. Defaults to `1` and must equal `1`. |
+| `SenderEmail` | `nvarchar(255)` | No | Defaults to an empty string |
+| `SenderName` | `nvarchar(120)` | No | Defaults to `Just MakeOver Beauty Salon & Spa` |
+| `EncryptedAppPassword` | `nvarchar(max)` | Yes | — |
+| `SmtpHost` | `nvarchar(150)` | No | Defaults to `smtp.gmail.com` |
+| `SmtpPort` | `int` | No | Defaults to `587`. Must be between `1` and `65535`, inclusive. |
+| `UseStartTls` | `bit` | No | Defaults to `1` |
+| `UpdatedByUserID` | `int` | Yes | Foreign key to `dbo.USERS.UserID` |
+| `UpdatedAt` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+
+### `dbo.INVENTORY`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `InventoryID` | `int` | No | Primary key `PK_INVENTORY`. `IDENTITY(1,1)` |
+| `ItemID` | `int` | No | Unique key `UQ_INVENTORY_ItemID`. Foreign key to `dbo.ITEMS.ItemID` |
+| `QuantityOnHand` | `int` | No | Defaults to `0`. Must be nonnegative. |
+| `QuantityReserved` | `int` | No | Defaults to `0`. Must be nonnegative and cannot exceed `QuantityOnHand`. |
+| `LastUpdated` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+
+### `dbo.INVENTORY_LOGS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `InventoryLogID` | `bigint` | No | Primary key `PK_INVENTORY_LOGS`. `IDENTITY(1,1)` |
+| `ItemID` | `int` | No | Foreign key to `dbo.ITEMS.ItemID` |
+| `UserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `TransactionType` | `varchar(30)` | No | Allowed values are `Adjustment`, `Release`, `Reservation`, `Stock Out`, and `Stock In`. |
+| `QuantityChange` | `int` | No | — |
+| `PreviousQuantity` | `int` | No | Must be nonnegative |
+| `NewQuantity` | `int` | No | Must be nonnegative and equal `PreviousQuantity + QuantityChange`. |
+| `ReferenceType` | `varchar(30)` | Yes | — |
+| `ReferenceID` | `int` | Yes | — |
+| `Remarks` | `nvarchar(500)` | Yes | — |
+| `TransactionDate` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+
+### `dbo.INVENTORY_RESERVATIONS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `ReservationID` | `int` | No | Primary key `PK_INVENTORY_RESERVATIONS`. `IDENTITY(1,1)` |
+| `RequisitionDetailID` | `int` | No | Foreign key to `dbo.REQUISITION_DETAILS.RequisitionDetailID` |
+| `QuantityReserved` | `int` | No | Must be greater than `0` |
+| `ReservationDate` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+| `Status` | `varchar(30)` | No | Defaults to `Active`. Allowed values are `Active`, `Fulfilled`, `Cancelled`, and `Released`. |
+
+### `dbo.NOTIFICATIONS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `NotificationID` | `bigint` | No | Primary key `PK_NOTIFICATIONS`. `IDENTITY(1,1)` |
+| `RecipientUserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `NotificationType` | `varchar(50)` | No | — |
+| `Title` | `nvarchar(150)` | No | — |
+| `Message` | `nvarchar(1000)` | No | — |
+| `RelatedEntityType` | `varchar(50)` | Yes | — |
+| `RelatedEntityID` | `int` | Yes | — |
+| `IsRead` | `bit` | No | Defaults to `0` |
+| `CreatedAt` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+| `ReadAt` | `datetime2(0)` | Yes | Must be `NULL` when `IsRead = 0`. A timestamp is required when `IsRead = 1`. |
+
+### `dbo.PERMISSIONS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `PermissionID` | `int` | No | Primary key `PK_PERMISSIONS`. `IDENTITY(1,1)` |
+| `PermissionCode` | `varchar(100)` | No | Unique key `UQ_PERMISSIONS_Code` |
+| `Description` | `nvarchar(255)` | Yes | — |
+
+### `dbo.PURCHASE_BUDGETS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `BudgetID` | `int` | No | Primary key `PK_PURCHASE_BUDGETS`. `IDENTITY(1,1)` |
+| `BudgetYear` | `int` | No | Unique key `UQ_PURCHASE_BUDGETS_Year`. Must be between `2000` and `2100`, inclusive. |
+| `BudgetAmount` | `decimal(14,2)` | No | Must be nonnegative |
+| `IsActive` | `bit` | No | Defaults to `1` |
+| `CreatedByUserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `CreatedAt` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+| `UpdatedAt` | `datetime2(0)` | Yes | — |
+
+### `dbo.PURCHASING_DR_TRACKING`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `DRID` | `int` | No | Primary key `PK_PURCHASING_DR_TRACKING`. Foreign key to `dbo.DELIVERY_RECEIPTS.DRID` |
+| `POID` | `int` | No | Part of unique key `UQ_PURCHASING_SUPPLIER_DR`. Foreign key to `dbo.PURCHASE_ORDERS.POID` |
+| `SupplierDRNumber` | `nvarchar(100)` | No | Part of unique key `UQ_PURCHASING_SUPPLIER_DR` |
+| `RecordedByUserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `ReplacementRequestedAt` | `datetime2(7)` | Yes | — |
+
+### `dbo.PURCHASING_FOLLOWUPS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `FollowupID` | `int` | No | Primary key `PK_PURCHASING_FOLLOWUPS`. `IDENTITY(1,1)` |
+| `POID` | `int` | No | Part of unique key `UQ_PURCHASING_FOLLOWUP_DAY`. Foreign key to `dbo.PURCHASE_ORDERS.POID` |
+| `ReminderDate` | `date` | No | Part of unique key `UQ_PURCHASING_FOLLOWUP_DAY` |
+| `Message` | `nvarchar(2000)` | No | — |
+| `SentAt` | `datetime2(7)` | Yes | — |
+| `SentByUserID` | `int` | Yes | Foreign key to `dbo.USERS.UserID` |
+
+### `dbo.PURCHASING_PO_TRACKING`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `POID` | `int` | No | Primary key `PK_PURCHASING_PO_TRACKING`. Foreign key to `dbo.PURCHASE_ORDERS.POID` |
+| `ExpectedDate` | `date` | Yes | — |
+| `DispatchedAt` | `datetime2(7)` | Yes | — |
+| `DecisionReason` | `nvarchar(1000)` | Yes | — |
+| `ReceivedBeforeOrder` | `int` | No | Defaults to `0` |
+
+### `dbo.REPORT_AUDIT_LOGS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `ReportAuditID` | `bigint` | No | Primary key `PK_REPORT_AUDIT_LOGS`. `IDENTITY(1,1)` |
+| `ActorUserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `ActorRole` | `nvarchar(100)` | No | — |
+| `ReportCode` | `varchar(60)` | No | — |
+| `ActionType` | `varchar(30)` | No | — |
+| `FilterSummary` | `nvarchar(1000)` | Yes | — |
+| `RowCount` | `int` | Yes | — |
+| `CreatedAt` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+
+### `dbo.REQUISITION_DETAILS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `RequisitionDetailID` | `int` | No | Primary key `PK_REQUISITION_DETAILS`. `IDENTITY(1,1)` |
+| `RequisitionID` | `int` | No | Foreign key to `dbo.REQUISITIONS.RequisitionID` |
+| `ItemID` | `int` | No | Foreign key to `dbo.ITEMS.ItemID` |
+| `QuantityRequested` | `int` | No | Must be greater than `0` |
+| `QuantityApproved` | `int` | Yes | When provided, must be between `0` and `QuantityRequested`, inclusive. |
+| `Status` | `varchar(30)` | No | Defaults to `Pending`. Allowed values are `Pending`, `Approved`, `Rejected`, `Cancelled`, `Partially Fulfilled`, and `Fulfilled`. |
+
+### `dbo.REQUISITIONS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `RequisitionID` | `int` | No | Primary key `PK_REQUISITIONS`. `IDENTITY(1,1)` |
+| `RequestorUserID` | `int` | No | Foreign key to `dbo.USERS.UserID` |
+| `DepartmentHeadUserID` | `int` | Yes | Foreign key to `dbo.USERS.UserID` |
+| `RequestDate` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+| `RequiredDate` | `date` | No | Must be on or after the calendar date of `RequestDate`. |
+| `Justification` | `nvarchar(500)` | Yes | — |
+| `Status` | `varchar(30)` | No | Defaults to `Pending`. Allowed values are `Pending`, `Approved`, `Rejected`, `Cancelled`, and `Fulfilled`. |
+| `RejectionReason` | `nvarchar(500)` | Yes | — |
+| `ArchivedAt` | `datetime` | Yes | — |
+| `ApprovalSignatureData` | `nvarchar(max)` | Yes | — |
+| `ApprovedDate` | `datetime2(7)` | Yes | — |
+
+### `dbo.ROLE_PERMISSIONS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `RoleID` | `int` | No | Part of composite primary key `PK_ROLE_PERMISSIONS`. Foreign key to `dbo.ROLES.RoleID` |
+| `PermissionID` | `int` | No | Part of composite primary key `PK_ROLE_PERMISSIONS`. Foreign key to `dbo.PERMISSIONS.PermissionID` |
+
+### `dbo.ROLES`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `RoleID` | `int` | No | Primary key `PK_ROLES`. `IDENTITY(1,1)` |
+| `RoleName` | `nvarchar(50)` | No | Unique key `UQ_ROLES_RoleName` |
+| `Description` | `nvarchar(255)` | Yes | — |
+| `IsActive` | `bit` | No | Defaults to `1` |
+
+### `dbo.SYSTEM_SETTINGS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `SettingKey` | `varchar(50)` | No | Primary key `PK_SYSTEM_SETTINGS` |
+| `SettingValue` | `nvarchar(200)` | No | — |
+| `UpdatedAt` | `datetime2(7)` | No | Defaults to `SYSDATETIME()` |
+
+### `dbo.UNIT_OF_MEASURES`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `UomID` | `int` | No | Primary key `PK_UNIT_OF_MEASURES`. `IDENTITY(1,1)` |
+| `UomName` | `varchar(20)` | No | Unique key `UQ_UNIT_OF_MEASURES_Name` |
+| `IsActive` | `bit` | No | Defaults to `1` |
+| `CreatedAt` | `datetime2(7)` | No | Defaults to `SYSDATETIME()` |
+
+### `dbo.USER_AUDIT_LOGS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `AuditID` | `bigint` | No | Primary key `PK_USER_AUDIT_LOGS`. `IDENTITY(1,1)` |
+| `ActorUserID` | `int` | Yes | Foreign key to `dbo.USERS.UserID` |
+| `TargetUserID` | `int` | Yes | Foreign key to `dbo.USERS.UserID` |
+| `ActionType` | `varchar(50)` | No | — |
+| `Description` | `nvarchar(500)` | Yes | — |
+| `IPAddress` | `varchar(45)` | Yes | — |
+| `ActionDate` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+
+### `dbo.USERS`
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `UserID` | `int` | No | Primary key `PK_USERS`. `IDENTITY(1,1)` |
+| `LastName` | `nvarchar(50)` | No | — |
+| `FirstName` | `nvarchar(50)` | No | — |
+| `MiddleName` | `nvarchar(50)` | Yes | — |
+| `Username` | `nvarchar(50)` | No | Unique key `UQ_USERS_Username` |
+| `PasswordHash` | `varchar(255)` | No | — |
+| `Email` | `nvarchar(254)` | No | Unique key `UQ_USERS_Email` |
+| `RoleID` | `int` | No | Foreign key to `dbo.ROLES.RoleID` |
+| `IsActive` | `bit` | No | Defaults to `1` |
+| `FailedLoginAttempts` | `int` | No | Defaults to `0`. Must be nonnegative. |
+| `LockoutEnd` | `datetime2(0)` | Yes | — |
+| `MustChangePassword` | `bit` | No | Defaults to `1` |
+| `PasswordChangedAt` | `datetime2(0)` | Yes | — |
+| `DateCreated` | `datetime2(0)` | No | Defaults to `SYSDATETIME()` |
+| `LastLogin` | `datetime2(0)` | Yes | — |
