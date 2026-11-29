@@ -717,3 +717,22 @@ These procedures are defined in `Database/Migrations/V033_BusinessDocumentPrints
 | `dbo.usp_Requisition_ApproveWithSignature` | Processes requisition approval with an electronic signature. |
 | `dbo.usp_Requisition_Cancel` | Cancels a requisition. |
 | `dbo.usp_Requisition_Reject` | Records the rejection of a requisition. |
+
+
+
+
+### Purchasing and Receiving
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_Purchasing_ApprovePO` | Processes approval of a purchase order. |
+| `dbo.usp_Purchasing_ApprovePOWithSignature` | Processes purchase order approval with an electronic signature. |
+| `dbo.usp_Purchasing_BeginEmailLog` | Creates a log entry before sending a purchasing email. |
+| `dbo.usp_Purchasing_CompleteEmailLog` | Updates the email log with the outcome of a send attempt. |
+| `dbo.usp_Purchasing_GetCheckedDRQueue` | Retrieves checked supplier delivery receipts awaiting receiving. |
+| `dbo.usp_Purchasing_ReceiveCheckedDR` | Processes receipt of a supplier delivery that has already been checked. |
+| `dbo.usp_Purchasing_ReconcileCancelledDemand` | Reconciles purchasing records when the underlying demand is cancelled. |
+| `dbo.usp_Purchasing_SetBudget` | Sets the purchasing budget for a given year. |
+| `dbo.usp_Receiving_GetPending` | Retrieves supplier deliveries pending receipt. |
+| `dbo.usp_Receiving_ReceiveCheckedDRWithSignature` | Processes a checked supplier delivery receipt and captures the receiver's signature. |
+| `dbo.usp_Receiving_ReceiveWithSignature` | Records receipt of a supplier delivery with an electronic signature. |
