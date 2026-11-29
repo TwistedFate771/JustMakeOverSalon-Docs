@@ -73,3 +73,19 @@ Tracks items that need replenishment, how much stock has been received, and the 
 | `OriginRequisitionID` | `int` | Yes | Optional foreign key to `dbo.REQUISITIONS.RequisitionID`. |
 
 `dbo.PURCHASE_REQUESTS.RepFID` references this table.
+
+
+### `dbo.SUPPLIER_QUOTATIONS`
+
+Stores the prices suppliers quote for purchase requests and records whether a quotation is recommended.
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `QuotationID` | `int` | No | Primary key. SQL Server generates IDs starting at `1` and incrementing by `1`. |
+| `PRID` | `int` | No | Foreign key to `dbo.PURCHASE_REQUESTS.PRID`. |
+| `SupplierID` | `int` | No | Foreign key to `dbo.SUPPLIERS.SupplierID`. |
+| `QuotedPrice` | `decimal(10,2)` | No | A check constraint requires a value greater than or equal to `0`. |
+| `IsRecommended` | `bit` | No | Defaults to `0`. A value of `1` marks the quotation as recommended. |
+| `DateQuoted` | `datetime2(0)` | No | Defaults to `SYSDATETIME()`. |
+
+The combination of `PRID` and `SupplierID` is unique, so each supplier can have at most one quotation per purchase request.
