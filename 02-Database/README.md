@@ -206,3 +206,22 @@ Stores supplier codes, names, contact details, and active status for use in purc
 | `IsActive` | `bit` | No | Defaults to `1`, which marks the supplier as active. |
 
 `dbo.PURCHASE_ORDERS.SupplierID` and `dbo.SUPPLIER_QUOTATIONS.SupplierID` reference this table.
+
+
+
+### `dbo.ITEMS`
+
+Stores the item catalog, including each item's code, category, unit of measure, reorder point, unit price, and active status.
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `ItemID` | `int` | No | Primary key. SQL Server generates IDs starting at `1` and incrementing by `1`. |
+| `ItemCode` | `varchar(30)` | No | Unique item code. |
+| `ItemName` | `nvarchar(100)` | No | Item name. |
+| `CategoryID` | `int` | No | Foreign key to `dbo.CATEGORIES.CategoryID`. |
+| `UnitOfMeasure` | `nvarchar(20)` | No | Unit used to count the item, such as bottle or tube. |
+| `ReorderPoint` | `int` | No | Defaults to `10`. A check constraint requires a value greater than or equal to `0`. |
+| `UnitPrice` | `decimal(10,2)` | No | A check constraint requires a value greater than or equal to `0`. |
+| `IsActive` | `bit` | No | Defaults to `1`, which marks the item as active. |
+
+`ItemID` is referenced by `dbo.ACKNOWLEDGEMENT_RECEIPT_DETAILS`, `dbo.DELIVERY_ITEMS`, `dbo.DELIVERY_RECEIPT_DETAILS`, `dbo.INVENTORY`, `dbo.INVENTORY_LOGS`, `dbo.RECEIVING_MEMO_DETAILS`, `dbo.REPLENISHMENT_REQUESTS`, and `dbo.REQUISITION_DETAILS`.
