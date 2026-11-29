@@ -755,3 +755,56 @@ These procedures are defined in `Database/Migrations/V033_BusinessDocumentPrints
 | `dbo.usp_Delivery_RecordCorrection` | Records a correction to an internal delivery. |
 | `dbo.usp_Delivery_RecordCorrectionWithSignature` | Records a delivery correction with an electronic signature. |
 | `dbo.usp_Delivery_Reissue` | Returns a delivery to the issuance workflow after a correction. |
+
+
+
+### Purchasing Workspace
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_PurchasingWorkspace_Load` | Loads data for the Purchasing workspace. |
+| `dbo.usp_PurchasingWorkspace_Action` | Processes actions submitted from the Purchasing workspace. |
+| `dbo.usp_PurchasingWorkspace_ActionWithDeliveryReference` | Processes workspace actions that include a supplier delivery reference. |
+| `dbo.usp_PurchasingWorkspace_ActionWithRemoval` | Processes workspace actions that include record removal. |
+
+### Document Signatures
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_DocumentSignature_Get` | Retrieves signatures associated with a document. |
+| `dbo.usp_DocumentSignature_GetPrintPack` | Retrieves signature information for printable documents. |
+| `dbo.usp_DocumentSignature_Sign` | Records a signature for a document's signing stage. |
+| `dbo.usp_DocumentSignature_Revoke` | Revokes a recorded signature. |
+| `dbo.usp_DocumentSignature_Verify` | Checks the integrity of a signed document against its recorded hash. |
+
+### Sign-In and Access Control
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_Login_GetUser` | Retrieves account information needed during sign-in. |
+| `dbo.usp_Login_Failed` | Records a failed sign-in attempt. |
+| `dbo.usp_Login_Succeeded` | Updates the account after a successful sign-in. |
+| `dbo.usp_GetUserPermissions` | Retrieves the permissions granted to a user. |
+| `dbo.usp_User_AssignRole` | Assigns a role to a user account. |
+
+### Reports and Audit
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_Report_GetFilterOptions` | Retrieves available report filter options. |
+| `dbo.usp_Report_Inventory` | Retrieves data for the inventory report. |
+| `dbo.usp_Report_Requisition` | Retrieves data for the requisition report. |
+| `dbo.usp_Report_Replenishment` | Retrieves data for the replenishment report. |
+| `dbo.usp_Report_Purchasing` | Retrieves data for the purchasing report. |
+| `dbo.usp_Report_Receiving` | Retrieves data for the receiving report. |
+| `dbo.usp_Report_Delivery` | Retrieves data for the internal delivery report. |
+| `dbo.usp_Report_Audit` | Retrieves data for the audit report. |
+| `dbo.usp_Report_LogAction` | Records a report-related action in the audit log. |
+
+### Email Settings
+
+| Stored procedure | Purpose |
+|---|---|
+| `dbo.usp_Settings_GetEmailSettings` | Retrieves the saved outgoing email settings. |
+| `dbo.usp_Settings_SaveEmailSettings` | Saves outgoing email settings. |
+| `dbo.usp_Email_GetRuntimeConfig` | Retrieves the configuration the application uses when sending email. |
