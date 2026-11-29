@@ -173,3 +173,15 @@ Records each item received under a receiving memo and the quantity received.
 | `QuantityReceived` | `int` | No | The check constraint `CK_RMDETAILS_Quantity` requires a value greater than `0`. |
 
 The combination of `RMID` and `ItemID` is unique, so each item can appear at most once per receiving memo.
+
+
+### `dbo.PO_PR_Mapping`
+
+Links purchase orders to purchase requests. Each row represents one order–request pair.
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `POID` | `int` | No | Part of the composite primary key. Foreign key to `dbo.PURCHASE_ORDERS.POID`. |
+| `PRID` | `int` | No | Part of the composite primary key. Foreign key to `dbo.PURCHASE_REQUESTS.PRID`. |
+
+The primary key is the combination of `POID` and `PRID`. This prevents duplicate links between the same purchase order and purchase request.
