@@ -606,3 +606,16 @@ The data dictionary explains what the database tables and fields represent in th
 | `INVENTORY_RESERVATIONS` | Stock set aside for individual requisition lines. | `RequisitionDetailID` identifies the requisition line. `QuantityReserved` records the amount set aside. `Status` tracks whether the reservation is active, fulfilled, cancelled, or released. |
 | `REQUISITIONS` | Internal requests for salon supplies. | `RequestorUserID` identifies who submitted the request. `RequiredDate` is when the items are needed. `Justification` explains the need, and `Status` tracks the request's progress. |
 | `REQUISITION_DETAILS` | The individual items on each requisition. | `ItemID` identifies the requested item. `QuantityRequested` is the amount asked for. `QuantityApproved` records the approved amount when available, and `Status` tracks the individual line. |
+
+
+### Internal Delivery and Signatures
+
+| Table | What it stores | Key fields and what they mean |
+|---|---|---|
+| `DELIVERIES` | Internal deliveries that fulfill requisitions. | `RequisitionID` identifies the request being fulfilled. `ARCode` is the acknowledgement reference. `Status` tracks whether the delivery is generated, issued, or completed. |
+| `DELIVERY_ITEMS` | Individual items included in an internal delivery. | `DeliveryID` identifies the delivery. `RequisitionDetailID` identifies the original request line. `Quantity` records how many units are included. |
+| `ACKNOWLEDGEMENT_RECEIPTS` | Acknowledgement records for items issued against a requisition. | `IssuedByUserID` identifies who issued the items. `ReceivedByUserID` identifies who received them. `ESignatureData` stores the electronic signature. |
+| `ACKNOWLEDGEMENT_RECEIPT_DETAILS` | Item quantities recorded on each acknowledgement receipt. | `ARID` identifies the receipt. `ItemID` identifies the item. `QuantityIssued` records the number of units issued. |
+| `DELIVERY_SIGNATURE_HISTORY` | Historical signatures for internal deliveries. | `Stage` identifies whether the signature was captured when items were issued or received. `UserID` identifies the signer. `SignedAt` records the signing time. |
+| `DOCUMENT_SIGNATURE_STAGES` | Signing steps configured for different document types. | `DocumentType` identifies the kind of document. `StageLabel` names the signing step. `PermissionCodes` records the permissions associated with that step. |
+| `DOCUMENT_SIGNATURES` | Signatures recorded for specific documents and signing stages. | `DocumentType` and `DocumentID` identify the document. `Stage` identifies the signing step. `SignerUserID` identifies the signer, and `RevokedAt` records when a signature was revoked, if applicable. |
