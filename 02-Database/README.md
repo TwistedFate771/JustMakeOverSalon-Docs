@@ -142,3 +142,19 @@ Stores the items on each supplier delivery receipt and records how many units we
 | `Remarks` | `nvarchar(500)` | Yes | Optional notes about this item on the delivery receipt. |
 
 The combination of `DRID` and `ItemID` is unique, so an item can appear at most once per delivery receipt. The table-level check constraint `CK_DRDETAILS_Quantities` validates the quantity fields.
+
+
+### `dbo.RECEIVING_MEMOS`
+
+Records who received a supplier delivery, when it was received, and whether inventory was updated.
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `RMID` | `int` | No | Primary key. SQL Server generates IDs starting at `1` and incrementing by `1`. |
+| `DRID` | `int` | No | Unique foreign key to `dbo.DELIVERY_RECEIPTS.DRID`. Each delivery receipt can have at most one receiving memo. |
+| `ReceivedByUserID` | `int` | No | Foreign key to `dbo.USERS.UserID`. Identifies the user who received the delivery. |
+| `DateReceived` | `datetime2(0)` | No | Defaults to `SYSDATETIME()`. |
+| `Remarks` | `nvarchar(max)` | Yes | Optional notes about the receipt. |
+| `InventoryUpdated` | `bit` | No | Defaults to `0`. A value of `1` indicates inventory was updated. |
+
+`dbo.RECEIVING_MEMO_DETAILS.RMID` references this table.
