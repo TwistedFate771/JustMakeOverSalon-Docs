@@ -89,3 +89,22 @@ Stores the prices suppliers quote for purchase requests and records whether a qu
 | `DateQuoted` | `datetime2(0)` | No | Defaults to `SYSDATETIME()`. |
 
 The combination of `PRID` and `SupplierID` is unique, so each supplier can have at most one quotation per purchase request.
+
+
+### `dbo.PURCHASE_ORDERS`
+
+Stores supplier purchase orders, including the associated purchase request, approval information, quantity, pricing, and order status.
+
+| Column | Data type | Nullable | Key or constraint |
+|---|---|---|---|
+| `POID` | `int` | No | Primary key. SQL Server generates IDs starting at `1` and incrementing by `1`. |
+| `PRID` | `int` | No | Foreign key to `dbo.PURCHASE_REQUESTS.PRID`. |
+| `SupplierID` | `int` | No | Foreign key to `dbo.SUPPLIERS.SupplierID`. |
+| `ApprovedByUserID` | `int` | Yes | Optional foreign key to `dbo.USERS.UserID`. |
+| `QuantityOrdered` | `int` | No | Must be greater than `0`. |
+| `UnitPrice` | `decimal(10,2)` | No | Must be greater than or equal to `0`. |
+| `TotalAmount` | `decimal(12,2)` | No | Must be nonnegative and equal `QuantityOrdered × UnitPrice`. |
+| `Status` | `varchar(30)` | No | Defaults to `Pending Approval`. A check constraint limits the allowed values. |
+| `DateIssued` | `datetime2(0)` | No | Defaults to `SYSDATETIME()`. |
+
+`dbo.DELIVERY_RECEIPTS`, `dbo.EMAIL_LOGS`, `dbo.PO_PR_Mapping`, `dbo.PURCHASING_DR_TRACKING`, `dbo.PURCHASING_FOLLOWUPS`, and `dbo.PURCHASING_PO_TRACKING` reference this table.
